@@ -1,0 +1,33 @@
+# ==========================================================
+# FormaQuiz — URLs propres (sans .html)
+# Netlify lit ce fichier automatiquement à la racine du site
+# ==========================================================
+
+# URLs courtes pour les pages principales (sans le sous-dossier /pages/)
+/programme         /pages/programme.html         200
+/tarifs            /pages/tarifs.html            200
+/apropos           /pages/apropos.html           200
+/a-propos          /pages/apropos.html           301
+/faq               /pages/faq.html               200
+/contact           /pages/contact.html           200
+/organismes        /pages/organismes.html        200
+/pour-les-of       /pages/organismes.html        301
+/cgv               /pages/cgv.html               200
+/mentions          /pages/mentions.html          200
+/mentions-legales  /pages/mentions.html          301
+/confidentialite   /pages/confidentialite.html   200
+/privacy           /pages/confidentialite.html   301
+/merci             /pages/merci.html             200
+
+# Redirection des anciennes URLs .html vers les nouvelles URLs propres (SEO)
+/pages/programme.html        /programme         301
+/pages/tarifs.html           /tarifs            301
+/pages/apropos.html          /apropos           301
+/pages/faq.html              /faq               301
+/pages/contact.html          /contact           301
+/pages/organismes.html       /organismes        301
+/pages/cgv.html              /cgv               301
+/pages/mentions.html         /mentions          301
+/pages/confidentialite.html  /confidentialite   301
+/pages/merci.html            /merci             301
+/index.html                  /                  301

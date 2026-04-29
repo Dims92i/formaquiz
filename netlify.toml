@@ -1,0 +1,92 @@
+# ==========================================================
+# FormaQuiz — Configuration Netlify
+# ==========================================================
+
+[build]
+  publish = "."
+
+# ---- URLs propres : retirer l'extension .html ----
+[[redirects]]
+  from = "/index"
+  to = "/"
+  status = 301
+
+# Force www → non-www (formaquiz.fr)
+[[redirects]]
+  from = "https://www.formaquiz.fr/*"
+  to = "https://formaquiz.fr/:splat"
+  status = 301
+  force = true
+
+# ---- En-têtes de sécurité et cache (identique à .htaccess mais format Netlify) ----
+
+# HTML : cache court pour permettre les mises à jour rapides
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=(self)"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+# CSS : cache long
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, immutable"
+
+# JS : cache long
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, immutable"
+
+# Images : cache très long (6 mois)
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=15552000, immutable"
+
+# Favicons
+[[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Sitemap & robots : cache court
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+    Content-Type = "application/xml; charset=utf-8"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+    Content-Type = "text/plain; charset=utf-8"
+
+# Webmanifest
+[[headers]]
+  for = "/site.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+    Cache-Control = "public, max-age=604800"
+
+# ---- 404 ----
+# Netlify cherche automatiquement un fichier 404.html ; 
+# à défaut, on redirige vers l'accueil (décommentez si vous voulez cette option)
+# [[redirects]]
+#   from = "/*"
+#   to = "/"
+#   status = 404
+
+# ---- HTTPS forcé ----
+# Netlify force automatiquement HTTPS quand le domaine custom est configuré.
+# Pas besoin de règle explicite.
+
+# ---- Page 404 personnalisée (si vous créez 404.html) ----
+# Netlify utilisera automatiquement /404.html s'il existe à la racine

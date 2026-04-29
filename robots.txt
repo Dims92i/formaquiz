@@ -1,0 +1,21 @@
+# robots.txt pour FormaQuiz - formaquiz.fr
+# Dernière mise à jour : avril 2026
+
+User-agent: *
+Allow: /
+
+# Pages explicitement indexables
+Allow: /index.html
+Allow: /pages/
+Allow: /images/
+Allow: /css/
+Allow: /js/
+
+# Rien à exclure pour le moment - site public B2B + B2C
+# Pas de zone admin, pas de contenu payant côté site vitrine
+
+# Emplacement du sitemap
+Sitemap: https://formaquiz.fr/sitemap.xml
+
+# Respect général
+Crawl-delay: 1
